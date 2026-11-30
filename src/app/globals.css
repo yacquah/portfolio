@@ -1,26 +1,46 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * Design tokens for the terminal theme. Accent colors were sampled from the
+ * visual reference. Each token becomes a Tailwind utility, e.g. --color-copper
+ * → text-copper / bg-copper / border-copper.
+ */
+@theme {
+  --color-page: #0a0a0a; /* page background */
+  --color-terminal: #000000; /* terminal windows, navbar */
+  --color-surface: #111111; /* elevated cards */
+  --color-line: #262626; /* hairline borders */
+  --color-fg: #f5f5f5; /* primary text */
+  --color-muted: #a3a3a3; /* secondary text */
+  --color-copper: #c47f39; /* primary accent */
+  --color-gold: #bc9449; /* secondary accent (gradient end) */
+
+  --shadow-glow: 0 0 32px -6px rgb(196 127 57 / 0.5);
 }
 
+/* Fonts are loaded by next/font in layout.tsx and exposed as CSS variables. */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono:
+    var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  color-scheme: dark;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-page);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: rgb(196 127 57 / 0.35);
+  color: var(--color-fg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-copper);
+  outline-offset: 3px;
 }
