@@ -6,6 +6,7 @@ import { MotionProvider } from "@/components/layout/MotionProvider";
 import { Navbar } from "@/components/layout/Navbar";
 import { TerminalProvider } from "@/components/terminal/TerminalProvider";
 import { PROFILE } from "@/content/profile";
+import { DEFAULT_DESCRIPTION, DEFAULT_TITLE } from "@/lib/metadata";
 import { SITE } from "@/lib/site";
 import "./globals.css";
 
@@ -23,10 +24,20 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   // The name leads every title: it's what recruiters search for.
   title: {
-    default: `${PROFILE.name} · ${PROFILE.title}`,
+    default: DEFAULT_TITLE,
     template: `%s · ${PROFILE.name}`,
   },
-  description: `${PROFILE.name}, ${PROFILE.title.toLowerCase()}: full-stack, AI, and systems projects.`,
+  description: DEFAULT_DESCRIPTION,
+  // Fallbacks for pages without their own (e.g. the 404). Pages set full
+  // metadata via pageMetadata(); no canonical here, or every page would inherit "/".
+  openGraph: {
+    type: "website",
+    siteName: SITE.name,
+    locale: "en_US",
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {

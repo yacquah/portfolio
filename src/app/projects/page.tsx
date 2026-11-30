@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import { BeyondEngineeringSection } from "@/components/projects/BeyondEngineeringSection";
 import { OtherProjectList } from "@/components/projects/OtherProjectList";
 import { ProjectRow } from "@/components/projects/ProjectRow";
@@ -9,11 +9,12 @@ import { OTHER_PROJECTS } from "@/content/other-projects";
 import { PROFILE } from "@/content/profile";
 import { PROJECTS } from "@/content/projects";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Projects",
   description:
     "Engineering case studies: what I built, why it mattered, and the decisions that made it hard.",
-};
+  path: "/projects",
+});
 
 export default function ProjectsPage() {
   return (

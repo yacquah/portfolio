@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import { notFound } from "next/navigation";
 import { CaseStudyPage } from "@/components/case-study/CaseStudyPage";
 import { PROJECTS } from "@/content/projects";
@@ -15,10 +16,13 @@ export async function generateMetadata({
   const { slug } = await params;
   const project = getProject(slug);
   if (!project) return {};
-  return {
+  return pageMetadata({
     title: project.name,
     description: project.summary,
-  };
+    path: `/projects/${project.slug}`,
+    type: "article",
+    image: `/projects/${project.slug}/opengraph-image`,
+  });
 }
 
 export default async function ProjectPage({

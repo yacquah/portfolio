@@ -18,7 +18,8 @@ export function ProjectRow({ project, index }: { project: Project; index: number
       aria-labelledby={headingId}
       className="group relative grid gap-4 rounded-md px-3 py-8 transition-colors hover:bg-surface/60 sm:grid-cols-[3rem_minmax(0,1fr)_auto] sm:gap-6 sm:px-4"
     >
-      <p aria-hidden="true" className="font-mono text-sm text-copper/80">
+      {/* Full copper: at /80 opacity it measured 4.23:1, under the 4.5:1 minimum. */}
+      <p aria-hidden="true" className="font-mono text-sm text-copper">
         {String(index + 1).padStart(2, "0")}
       </p>
 

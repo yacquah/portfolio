@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import { EducationEntry } from "@/components/about/EducationEntry";
 import { SkillTiers } from "@/components/about/SkillTiers";
 import { Timeline } from "@/components/about/Timeline";
@@ -12,10 +12,11 @@ import { EXPERIENCE } from "@/content/experience";
 import { PROFILE } from "@/content/profile";
 import { SKILL_GROUPS } from "@/content/skills";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "About",
   description: `${PROFILE.name}: Computer Science and Mathematics student at Pitzer College. Experience, skills, and education.`,
-};
+  path: "/about",
+});
 
 const WORK = EXPERIENCE.filter(
   (entry) => entry.kind === "work" || entry.kind === "research",

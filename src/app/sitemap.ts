@@ -1,0 +1,17 @@
+import type { MetadataRoute } from "next";
+import { PROJECTS } from "@/content/projects";
+import { SITE } from "@/lib/site";
+
+/** Only routes that exist. Add /contact once task 10 builds it. */
+export default function sitemap(): MetadataRoute.Sitemap {
+  return [
+    { url: SITE.url, changeFrequency: "weekly", priority: 1 },
+    { url: `${SITE.url}/projects`, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${SITE.url}/about`, changeFrequency: "monthly", priority: 0.8 },
+    ...PROJECTS.map((project) => ({
+      url: `${SITE.url}/projects/${project.slug}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
+  ];
+}

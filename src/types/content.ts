@@ -192,12 +192,23 @@ export interface BeyondEngineeringEntry {
   details?: string;
 }
 
+/** A short silent loop, served as video instead of a far larger animated GIF. */
+export interface ProjectVideo {
+  /** H.264 MP4: plays in every browser, so it's the required fallback. */
+  mp4: string;
+  /** Smaller VP9 WebM, preferred where supported. */
+  webm?: string;
+}
+
 export interface ProjectMedia {
+  /** The image; with `video`, the poster (shown before playback and to reduced-motion visitors). */
   src: string;
   alt: string;
   width: number;
   height: number;
   caption?: string;
+  /** Show a muted looping video (with a pause button) instead of the still image. */
+  video?: ProjectVideo;
   /**
    * Show the image inside a terminal-style window with this title (good for
    * wide, full-page screenshots). Without it, the image itself gets the
