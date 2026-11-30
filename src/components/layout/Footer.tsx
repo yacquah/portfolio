@@ -1,7 +1,9 @@
+import { PROFILE } from "@/content/profile";
 import { SITE } from "@/lib/site";
 
 const FOOTER_LINKS = [
-  { label: "github", href: SITE.githubUrl },
+  { label: "github", href: PROFILE.links.github },
+  { label: "linkedin", href: PROFILE.links.linkedin },
   { label: "source", href: SITE.sourceUrl },
 ] as const;
 

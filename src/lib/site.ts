@@ -1,7 +1,6 @@
-/** Site-wide constants. Profile and social links move to src/content/ in task 5. */
+/** Site-wide constants. Person-specific data lives in src/content/profile.ts. */
 export const SITE = {
   name: "yacquah.dev",
   url: "https://yacquah.dev",
-  githubUrl: "https://github.com/yacquah",
   sourceUrl: "https://github.com/yacquah/portfolio",
 } as const;
