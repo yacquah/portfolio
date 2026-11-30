@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useReducedMotion } from "motion/react";
 import { Cursor } from "@/components/ui/Cursor";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 import { cn } from "@/lib/utils";
 
 const START_DELAY_MS = 500;
@@ -21,7 +21,8 @@ interface BootSequenceProps {
  * reduced-motion visitors see it fully typed.
  */
 export function BootSequence({ lines }: BootSequenceProps) {
-  const reduceMotion = useReducedMotion() === true;
+  // Hydration-safe: matches the server render first (see the hook's note).
+  const reduceMotion = usePrefersReducedMotion();
   const starts = lines.map((_, i) =>
     lines.slice(0, i).reduce((sum, line) => sum + line.length, 0),
   );

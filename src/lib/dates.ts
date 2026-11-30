@@ -15,6 +15,13 @@ export function formatYearMonth(value: YearMonth): string {
   return name ? `${name} ${year}` : value;
 }
 
+/** ISO timestamp → "Nov 29, 2026" (UTC calendar date, from the string itself). */
+export function formatIsoDate(iso: string): string {
+  const [year, month, day] = iso.slice(0, 10).split("-");
+  const name = MONTHS[Number(month) - 1];
+  return name && day ? `${name} ${Number(day)}, ${year}` : iso;
+}
+
 /** "Jun 2025 – Present", or "Jun 2025 – Aug 2025". */
 export function formatRange(start: YearMonth, end: YearMonth | null): string {
   return `${formatYearMonth(start)} – ${end ? formatYearMonth(end) : "Present"}`;
