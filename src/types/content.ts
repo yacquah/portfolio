@@ -14,7 +14,7 @@ export interface Experience {
   /** Department or team inside the organization. */
   team?: string;
   location: string;
-  kind: "work" | "research" | "leadership";
+  kind: "work" | "research" | "leadership" | "teaching";
   start: YearMonth;
   /** null = ongoing ("Present"). */
   end: YearMonth | null;
@@ -148,6 +148,48 @@ export interface CaseStudy {
   result: readonly string[];
   /** One closing paragraph. */
   reflection?: string;
+}
+
+/** A smaller project shown as a one-liner in "More projects". */
+export interface OtherProject {
+  name: string;
+  /** Short context label, e.g. "Research · team". */
+  label: string;
+  /** One line. */
+  description: string;
+  stack: readonly string[];
+  links: readonly Link[];
+}
+
+/** Icon keys for "Beyond Engineering" cards (mapped to lucide icons in the component). */
+export type BeyondIcon = "landmark" | "users" | "spreadsheet" | "workflow";
+
+/**
+ * A concise "Beyond Engineering" entry: leadership, experiments, side
+ * projects. Shown as a card; no case-study page. Optional fields render only
+ * when present.
+ */
+export interface BeyondEngineeringEntry {
+  id: string;
+  title: string;
+  /** Role or one-line framing. */
+  subtitle: string;
+  /** e.g. "Leadership", "Side Project". */
+  category: string;
+  description: string;
+  /** Skills shown on the card. */
+  tags: readonly string[];
+  icon?: BeyondIcon;
+  organization?: string;
+  /** Display string, e.g. "Aug 2025 – Present". */
+  duration?: string;
+  technologies?: readonly string[];
+  link?: Link;
+  /** GitHub repository URL. */
+  repo?: string;
+  image?: ProjectMedia;
+  /** Longer detail, collapsed by default. */
+  details?: string;
 }
 
 export interface ProjectMedia {

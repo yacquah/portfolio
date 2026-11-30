@@ -22,9 +22,8 @@ export const EDUCATION: readonly Education[] = [
       "Principles of Economic Analysis",
       "Data Analysis of Life Sciences",
     ],
-    teaching: [
-      "Teaching Assistant: Intro to CS (CS004)",
-      "Teaching Assistant: Calculus I & II (MATH030, MATH031)",
-    ],
+    // TA roles now live in experience.ts (kind "teaching"), shown under
+    // "Leadership & Teaching" on the About page, so they aren't listed twice.
+    teaching: [],
   },
 ];

@@ -1,7 +1,7 @@
 import type { EngineeringStory as StoryData } from "@/types/content";
 import { CaseStudyFigure } from "./CaseStudyFigure";
 import { DeepDive } from "./DeepDive";
-import { RichText } from "./RichText";
+import { RichText } from "@/components/ui/RichText";
 
 /**
  * One engineering story: challenge, solution and takeaway visible (about

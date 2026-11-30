@@ -67,6 +67,12 @@ body {
   outline-offset: 3px;
 }
 
+/* Anchor jumps (#section) land below the sticky 3.5rem navbar, not under it. */
+h2[id],
+section[id] {
+  scroll-margin-top: 5rem;
+}
+
 /* Smooth open/close for <Disclosure> (native <details>). Progressive
    enhancement: browsers without these features simply open instantly. */
 @supports (interpolate-size: allow-keywords) {

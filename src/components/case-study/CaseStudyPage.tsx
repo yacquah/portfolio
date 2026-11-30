@@ -5,8 +5,9 @@ import { CaseStudyHero } from "./CaseStudyHero";
 import { DeepDive } from "./DeepDive";
 import { EngineeringStory } from "./EngineeringStory";
 import { FlowDiagram } from "./FlowDiagram";
-import { Prose, SectionHeading } from "./Prose";
-import { RichText } from "./RichText";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { Prose } from "@/components/ui/Prose";
+import { RichText } from "@/components/ui/RichText";
 
 /**
  * Reusable case-study template, built for three kinds of reader:

@@ -1,6 +1,11 @@
 import type { Metadata } from "next";
+import { BeyondEngineeringSection } from "@/components/projects/BeyondEngineeringSection";
+import { OtherProjectList } from "@/components/projects/OtherProjectList";
 import { ProjectRow } from "@/components/projects/ProjectRow";
 import { ReadingSurface } from "@/components/ui/ReadingSurface";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { BEYOND_ENGINEERING } from "@/content/beyond-engineering";
+import { OTHER_PROJECTS } from "@/content/other-projects";
 import { PROFILE } from "@/content/profile";
 import { PROJECTS } from "@/content/projects";
 
@@ -45,8 +50,21 @@ export default function ProjectsPage() {
         ))}
       </ol>
 
-      {/* Placeholder until task 8's live GitHub grid replaces it. */}
-      <p className="mt-10 font-mono text-sm text-muted">
+      <section aria-labelledby="more-projects" className="mt-16 space-y-6">
+        <SectionHeading id="more-projects">More projects</SectionHeading>
+        <OtherProjectList projects={OTHER_PROJECTS} />
+      </section>
+
+      <div className="mt-16">
+        <BeyondEngineeringSection
+          id="beyond-engineering"
+          title={BEYOND_ENGINEERING.title}
+          description={BEYOND_ENGINEERING.description}
+          entries={BEYOND_ENGINEERING.entries}
+        />
+      </div>
+
+      <p className="mt-8 font-mono text-sm text-muted">
         More on{" "}
         <a
           href={PROFILE.links.github}

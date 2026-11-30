@@ -1,7 +1,7 @@
 import type { DeepDiveSection } from "@/types/content";
 import { CaseStudyFigure } from "./CaseStudyFigure";
-import { Disclosure } from "./Disclosure";
-import { Prose } from "./Prose";
+import { Disclosure } from "@/components/ui/Disclosure";
+import { Prose } from "@/components/ui/Prose";
 
 /** Collapsed technical detail for readers who want it. */
 export function DeepDive({
