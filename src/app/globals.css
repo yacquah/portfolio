@@ -14,6 +14,7 @@
   --color-muted: #a3a3a3; /* secondary text */
   --color-copper: #c47f39; /* primary accent */
   --color-gold: #bc9449; /* secondary accent (gradient end) */
+  --color-danger: #f87171; /* form errors (7:1 on black) */
 
   --shadow-glow: 0 0 32px -6px rgb(196 127 57 / 0.5);
 

@@ -205,9 +205,9 @@ const COMMANDS: readonly Command[] = [
   {
     name: "contact",
     summary: "ways to reach me",
-    // Task 10 adds the contact form here (`cd contact`) once the page exists.
     run: () => ({
       lines: [
+        [{ text: "form      ", tone: "muted" }, { text: "/contact", tone: "accent", href: "/contact" }, { text: "  (or: cd contact)", tone: "muted" }],
         [{ text: "linkedin  ", tone: "muted" }, { text: PROFILE.links.linkedin, tone: "accent", href: PROFILE.links.linkedin }],
         [{ text: "github    ", tone: "muted" }, { text: PROFILE.links.github, tone: "accent", href: PROFILE.links.github }],
       ],
