@@ -1,3 +1,4 @@
+import { ReadingSurface } from "@/components/ui/ReadingSurface";
 import type { Project } from "@/types/content";
 import { CaseStudyFigure } from "./CaseStudyFigure";
 import { CaseStudyHero } from "./CaseStudyHero";
@@ -20,12 +21,7 @@ export function CaseStudyPage({ project }: { project: Project }) {
 
   return (
     <article className="relative isolate mx-auto w-full max-w-3xl px-4 py-12 sm:px-6 sm:py-16">
-      {/* Calm reading surface over the animated background, fading out at the
-          edges so the rain stays visible in the margins. */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-page/90 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]"
-      />
+      <ReadingSurface />
 
       <CaseStudyHero project={project} />
 

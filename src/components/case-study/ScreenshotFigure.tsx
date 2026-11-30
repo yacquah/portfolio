@@ -31,6 +31,8 @@ export function ScreenshotFigure({
       sizes={sizes}
       loading={eager ? "eager" : "lazy"}
       fetchPriority={eager ? "high" : "auto"}
+      // The optimizer would flatten animation; serve GIFs as-is.
+      unoptimized={media.unoptimized ?? media.src.endsWith(".gif")}
       className={cn(
         "block h-auto w-full",
         // Cropped cards (transparent rounded corners) carry the frame themselves.
@@ -40,7 +42,12 @@ export function ScreenshotFigure({
   );
 
   return (
-    <figure className={cn("space-y-3", className)}>
+    <figure
+      className={cn("mx-auto w-full space-y-3", className)}
+      style={
+        media.displayMaxWidth ? { maxWidth: media.displayMaxWidth } : undefined
+      }
+    >
       {media.windowTitle ? (
         <div className="overflow-hidden rounded-lg border border-copper/40 bg-terminal shadow-glow">
           <div className="flex items-center gap-3 border-b border-line px-3 py-2">

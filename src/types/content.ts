@@ -162,6 +162,13 @@ export interface ProjectMedia {
    * copper ring and glow (good for already-cropped cards like a widget).
    */
   windowTitle?: string;
+  /** Serve as-is, skipping the image optimizer (defaults to true for animated GIFs). */
+  unoptimized?: boolean;
+  /**
+   * Cap the displayed width in CSS px (centered), e.g. for bright, busy
+   * images that would otherwise dominate the dark page at full column width.
+   */
+  displayMaxWidth?: number;
 }
 
 export interface Project {

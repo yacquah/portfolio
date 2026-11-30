@@ -1,3 +1,4 @@
+import { Fragment, type ReactNode } from "react";
 import Link from "next/link";
 import { PROJECT_KIND_LABELS } from "@/lib/projects";
 import { cn } from "@/lib/utils";
@@ -10,10 +11,19 @@ export function CaseStudyHero({ project }: { project: Project }) {
   const media = project.media;
   // Tall screenshots (e.g. a widget) sit beside the title; wide ones go full width.
   const portrait = media !== undefined && media.height > media.width;
-  const details = [
+  const details: { term: string; value: ReactNode }[] = [
     { term: "role", value: project.role },
     ...(project.period ? [{ term: "timeline", value: project.period }] : []),
-    { term: "stack", value: project.stack.join(" · ") },
+    {
+      term: "stack",
+      // Each item stays on one line; wrapping happens only between items.
+      value: project.stack.map((item, index) => (
+        <Fragment key={item}>
+          {index > 0 && " · "}
+          <span className="whitespace-nowrap">{item}</span>
+        </Fragment>
+      )),
+    },
   ];
 
   return (
