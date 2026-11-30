@@ -230,7 +230,8 @@ function SegmentView({ segment, onNavigate }: { segment: Segment; onNavigate: ()
   const linkClass = cn(className, "underline decoration-copper/40 underline-offset-2 hover:text-gold");
   if (segment.href.startsWith("/")) {
     return (
-      <Link href={segment.href} onClick={onNavigate} className={linkClass}>
+      // `prefetch` loads URL-specific pages (case studies) before the click; see CommandLink.
+      <Link href={segment.href} prefetch onClick={onNavigate} className={linkClass}>
         {segment.text}
       </Link>
     );

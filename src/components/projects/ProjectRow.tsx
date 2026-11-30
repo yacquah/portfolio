@@ -34,6 +34,10 @@ export function ProjectRow({ project, index }: { project: Project; index: number
         >
           <Link
             href={`/projects/${project.slug}`}
+            // Per-link prefetch: loads this slug's page (served from the static
+            // cache) so the click renders instantly; the shared App Shell can't
+            // include URL-specific pages.
+            prefetch
             className="after:absolute after:inset-0 after:rounded-md group-hover:text-copper"
           >
             {project.name}

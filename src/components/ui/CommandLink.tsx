@@ -25,7 +25,10 @@ export function CommandLink({ href, label, className }: CommandLinkProps) {
 
   if (href.startsWith("/")) {
     return (
-      <Link href={href} className={classes}>
+      // Per-link prefetch: pages that read the URL (case studies) can't be in
+      // the shared App Shell, so this loads the actual page before the click.
+      // Every route here is static, so it's served from the static cache.
+      <Link href={href} prefetch className={classes}>
         {prompt}
         {label}
         <span aria-hidden="true"> →</span>
