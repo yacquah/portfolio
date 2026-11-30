@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { ProjectMedia } from "@/types/content";
 import { cn } from "@/lib/utils";
+import { LoopingVideo } from "./LoopingVideo";
 
 interface ScreenshotFigureProps {
   media: ProjectMedia;
@@ -22,7 +23,19 @@ export function ScreenshotFigure({
   eager = false,
   className,
 }: ScreenshotFigureProps) {
-  const image = (
+  // Cropped cards (transparent rounded corners) carry the frame themselves.
+  const ring = media.windowTitle ? undefined : "rounded-lg shadow-glow ring-1 ring-copper/40";
+  const image = media.video ? (
+    <LoopingVideo
+      video={media.video}
+      poster={media.src}
+      alt={media.alt}
+      width={media.width}
+      height={media.height}
+      eager={eager}
+      className={ring}
+    />
+  ) : (
     <Image
       src={media.src}
       alt={media.alt}
@@ -33,11 +46,7 @@ export function ScreenshotFigure({
       fetchPriority={eager ? "high" : "auto"}
       // The optimizer would flatten animation; serve GIFs as-is.
       unoptimized={media.unoptimized ?? media.src.endsWith(".gif")}
-      className={cn(
-        "block h-auto w-full",
-        // Cropped cards (transparent rounded corners) carry the frame themselves.
-        !media.windowTitle && "rounded-lg shadow-glow ring-1 ring-copper/40",
-      )}
+      className={cn("block h-auto w-full", ring)}
     />
   );
 

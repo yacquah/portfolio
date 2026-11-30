@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Cursor } from "@/components/ui/Cursor";
+import { setSessionFlag, useSessionFlag } from "@/lib/session-flag";
 import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 import { cn } from "@/lib/utils";
 
@@ -9,6 +10,8 @@ const START_DELAY_MS = 500;
 const CHAR_DELAY_MS = 32;
 const CHAR_JITTER_MS = 30;
 const LINE_PAUSE_MS = 450;
+/** Set once the sequence has been seen in this tab; after that it shows finished. */
+const SEEN_KEY = "yacquah:boot-seen";
 
 interface BootSequenceProps {
   lines: readonly string[];
@@ -17,12 +20,15 @@ interface BootSequenceProps {
 /**
  * Types `lines` out one character at a time, each behind a `>` prompt.
  * Every line's space is reserved up front (untyped text is rendered invisible),
- * so typing never shifts the layout. Screen readers get the full text at once;
- * reduced-motion visitors see it fully typed.
+ * so typing never shifts the layout. Screen readers get the full text at once.
+ * It types once per tab session: returning visitors and reduced-motion
+ * visitors see it finished.
  */
 export function BootSequence({ lines }: BootSequenceProps) {
-  // Hydration-safe: matches the server render first (see the hook's note).
+  // Both hydration-safe: they match the server render first (see the hooks).
   const reduceMotion = usePrefersReducedMotion();
+  const seen = useSessionFlag(SEEN_KEY);
+  const skip = reduceMotion || seen;
   const starts = lines.map((_, i) =>
     lines.slice(0, i).reduce((sum, line) => sum + line.length, 0),
   );
@@ -30,7 +36,7 @@ export function BootSequence({ lines }: BootSequenceProps) {
   const [typed, setTyped] = useState(0);
 
   useEffect(() => {
-    if (reduceMotion) return;
+    if (skip) return;
     const lineEnds = new Set(
       lines.map((line, i) =>
         lines.slice(0, i + 1).reduce((sum, l) => sum + l.length, 0),
@@ -41,17 +47,28 @@ export function BootSequence({ lines }: BootSequenceProps) {
     const tick = () => {
       count += 1;
       setTyped(count);
-      if (count >= total) return;
+      if (count >= total) {
+        setSessionFlag(SEEN_KEY);
+        return;
+      }
       const delay = lineEnds.has(count)
         ? LINE_PAUSE_MS
         : CHAR_DELAY_MS + Math.random() * CHAR_JITTER_MS;
       timer = window.setTimeout(tick, delay);
     };
     timer = window.setTimeout(tick, START_DELAY_MS);
-    return () => window.clearTimeout(timer);
-  }, [reduceMotion, lines, total]);
+    return () => {
+      window.clearTimeout(timer);
+      // Next keeps visited pages mounted but hidden (Activity), which runs this
+      // cleanup and re-runs the effect on return; without this, coming back
+      // retyped from scratch. Leaving mid-typing counts as seen, so the return
+      // shows it finished. Not before the first character, so StrictMode's
+      // dev-only unmount/remount still plays it.
+      if (count > 0) setSessionFlag(SEEN_KEY);
+    };
+  }, [skip, lines, total]);
 
-  const shown = reduceMotion ? total : typed;
+  const shown = skip ? total : typed;
   const lastLine = lines.length - 1;
   // The line being typed; once a line finishes, the next prompt appears and
   // waits with the cursor (like a real terminal). When done, the last line.

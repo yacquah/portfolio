@@ -32,9 +32,17 @@ export const spampede: Project = {
   links: [{ label: "GitHub", href: "https://github.com/yacquah/spampede" }],
   // Real recording from the repo's README (docs/images/ai-mode-demo.gif),
   // cropped to the game board (window chrome and the SPAM-can logo removed)
-  // and scaled 2× with nearest-neighbor so the grid stays sharp.
+  // and scaled 2× with nearest-neighbor so the grid stays sharp. Served as
+  // video, encoded from that GIF (128 KB) with ffmpeg: H.264 MP4 (31 KB;
+  // -preset veryslow -tune animation -crf 20 -pix_fmt yuv420p -movflags
+  // +faststart) and VP9 WebM (21 KB; -crf 30 -b:v 0). Poster: frame 1, as
+  // lossless WebP.
   media: {
-    src: "/projects/spampede/ai-mode-board.gif",
+    src: "/projects/spampede/ai-mode-board-poster.webp",
+    video: {
+      webm: "/projects/spampede/ai-mode-board.webm",
+      mp4: "/projects/spampede/ai-mode-board.mp4",
+    },
     alt: "Spampede in AI mode: the green snake steers itself around a walled 50 by 30 grid to each orange piece of spam, growing as it eats.",
     width: 1000,
     height: 600,
