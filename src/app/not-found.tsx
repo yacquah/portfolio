@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { MissingPath } from "@/components/layout/MissingPath";
+import { Cursor } from "@/components/ui/Cursor";
 import { TerminalWindow } from "@/components/ui/TerminalWindow";
 import { NAV_ITEMS } from "@/lib/navigation";
 
@@ -45,6 +46,11 @@ export default function NotFound() {
             </li>
           ))}
         </ul>
+
+        <p className="mt-4">
+          <Prompt />
+          <Cursor />
+        </p>
       </TerminalWindow>
     </section>
   );

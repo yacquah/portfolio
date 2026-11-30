@@ -16,6 +16,28 @@
   --color-gold: #bc9449; /* secondary accent (gradient end) */
 
   --shadow-glow: 0 0 32px -6px rgb(196 127 57 / 0.5);
+
+  /* Pure-CSS animations: they run before hydration (no JS needed), and every
+     use is gated with `motion-safe:` so reduced-motion visitors get none. */
+  --animate-fade-up: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-blink: blink 1.06s steps(1, end) infinite;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
 }
 
 /* Fonts are loaded by next/font in layout.tsx and exposed as CSS variables. */

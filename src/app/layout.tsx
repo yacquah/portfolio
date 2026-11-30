@@ -4,6 +4,7 @@ import { Background } from "@/components/background/Background";
 import { Footer } from "@/components/layout/Footer";
 import { MotionProvider } from "@/components/layout/MotionProvider";
 import { Navbar } from "@/components/layout/Navbar";
+import { PROFILE } from "@/content/profile";
 import { SITE } from "@/lib/site";
 import "./globals.css";
 
@@ -19,12 +20,12 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
+  // The name leads every title: it's what recruiters search for.
   title: {
-    default: SITE.name,
-    template: `%s · ${SITE.name}`,
+    default: `${PROFILE.name} · ${PROFILE.title}`,
+    template: `%s · ${PROFILE.name}`,
   },
-  description:
-    "Software engineer portfolio: full-stack, AI, and systems projects.",
+  description: `${PROFILE.name}, ${PROFILE.title.toLowerCase()}: full-stack, AI, and systems projects.`,
 };
 
 export const viewport: Viewport = {
