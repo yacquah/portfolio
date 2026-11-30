@@ -62,9 +62,57 @@ body {
   color: var(--color-fg);
 }
 
-:focus-visible {
-  outline: 2px solid var(--color-copper);
-  outline-offset: 3px;
+/* In the base layer so utilities (e.g. `outline-none` on the terminal input,
+   which shows focus via its caret and row highlight) can override it.
+   Unlayered CSS would beat every Tailwind utility. */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-copper);
+    outline-offset: 3px;
+  }
+}
+
+/* Terminal drawer (native <dialog>): slides up from the bottom. Progressive
+   enhancement: browsers without @starting-style / allow-discrete just appear. */
+.terminal-dialog {
+  translate: 0 0;
+  transition:
+    translate 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    overlay 0.28s allow-discrete,
+    display 0.28s allow-discrete;
+}
+.terminal-dialog:not([open]) {
+  translate: 0 100%;
+}
+@starting-style {
+  .terminal-dialog[open] {
+    translate: 0 100%;
+  }
+}
+.terminal-dialog::backdrop {
+  opacity: 1;
+  transition:
+    opacity 0.28s ease,
+    overlay 0.28s allow-discrete,
+    display 0.28s allow-discrete;
+}
+.terminal-dialog:not([open])::backdrop {
+  opacity: 0;
+}
+@starting-style {
+  .terminal-dialog[open]::backdrop {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .terminal-dialog,
+  .terminal-dialog::backdrop {
+    transition: none;
+  }
+}
+/* The page behind the open terminal doesn't scroll. */
+html:has(.terminal-dialog[open]) {
+  overflow: hidden;
 }
 
 /* Anchor jumps (#section) land below the sticky 3.5rem navbar, not under it. */

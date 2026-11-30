@@ -4,6 +4,7 @@ import { Background } from "@/components/background/Background";
 import { Footer } from "@/components/layout/Footer";
 import { MotionProvider } from "@/components/layout/MotionProvider";
 import { Navbar } from "@/components/layout/Navbar";
+import { TerminalProvider } from "@/components/terminal/TerminalProvider";
 import { PROFILE } from "@/content/profile";
 import { SITE } from "@/lib/site";
 import "./globals.css";
@@ -47,11 +48,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </a>
         <Background />
         <MotionProvider>
-          <Navbar />
-          <main id="main" className="flex flex-1 flex-col">
-            {children}
-          </main>
-          <Footer />
+          <TerminalProvider>
+            <Navbar />
+            <main id="main" className="flex flex-1 flex-col">
+              {children}
+            </main>
+            <Footer />
+          </TerminalProvider>
         </MotionProvider>
       </body>
     </html>

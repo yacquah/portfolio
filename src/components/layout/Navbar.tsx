@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Suspense } from "react";
+import { TerminalTrigger } from "@/components/terminal/TerminalTrigger";
 import { NavLinks, NavLinksView } from "./NavLinks";
 
 export function Navbar() {
@@ -19,11 +20,14 @@ export function Navbar() {
           <span className="text-copper">]</span>
         </Link>
 
-        {/* Reading the URL may suspend under Cache Components; the fallback
-            renders the same links without the active highlight. */}
-        <Suspense fallback={<NavLinksView pathname={null} />}>
-          <NavLinks />
-        </Suspense>
+        <div className="flex items-center gap-1 md:gap-6">
+          {/* Reading the URL may suspend under Cache Components; the fallback
+              renders the same links without the active highlight. */}
+          <Suspense fallback={<NavLinksView pathname={null} />}>
+            <NavLinks />
+          </Suspense>
+          <TerminalTrigger />
+        </div>
       </nav>
     </header>
   );

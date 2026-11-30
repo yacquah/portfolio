@@ -73,6 +73,18 @@ export function Hero() {
           ))}
         </ul>
       </nav>
+
+      {/* Keyboard hint, hidden on touch-size screens (the navbar button covers those). */}
+      <p
+        className={cn(
+          "-mt-4 hidden font-mono text-xs text-muted [animation-delay:450ms] sm:block",
+          FADE_UP,
+        )}
+      >
+        press{" "}
+        <kbd className="rounded border border-line bg-terminal px-1.5 py-0.5 text-fg">`</kbd>{" "}
+        to open the terminal
+      </p>
     </section>
   );
 }
