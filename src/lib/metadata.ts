@@ -3,7 +3,12 @@ import { PROFILE } from "@/content/profile";
 import { SITE } from "@/lib/site";
 
 export const DEFAULT_TITLE = `${PROFILE.name} · ${PROFILE.title}`;
-export const DEFAULT_DESCRIPTION = `${PROFILE.name}, ${PROFILE.title.toLowerCase()}: full-stack, AI, and systems projects.`;
+/**
+ * Search-result and link-preview text for pages without their own. The title
+ * already carries the name, so this leads with school and majors (what
+ * recruiters search alongside it). Kept under ~160 characters (see the test).
+ */
+export const DEFAULT_DESCRIPTION = `${PROFILE.headline} building full-stack, AI, and systems software. ${PROFILE.availability}.`;
 export const DEFAULT_IMAGE_ALT = `${PROFILE.name}: ${PROFILE.roles.join(" • ")}`;
 
 interface PageMetadataOptions {

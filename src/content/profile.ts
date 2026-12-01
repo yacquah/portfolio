@@ -13,6 +13,8 @@ export const PROFILE = {
   handle: "yacquah",
   /** Used in the browser-tab / search-result title. */
   title: "Software Engineer",
+  /** One-line summary for search and link-preview descriptions. */
+  headline: "Computer Science and Mathematics student at Pitzer College",
   /** Hero tagline, main role first. Rendered as "SWE • Full-Stack • AI • Systems". */
   roles: ["SWE", "Full-Stack", "AI", "Systems"],
   availability: "Open to SWE internships & volunteer projects",

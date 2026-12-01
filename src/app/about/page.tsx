@@ -14,7 +14,7 @@ import { SKILL_GROUPS } from "@/content/skills";
 
 export const metadata = pageMetadata({
   title: "About",
-  description: `${PROFILE.name}: Computer Science and Mathematics student at Pitzer College. Experience, skills, and education.`,
+  description: `${PROFILE.name}: ${PROFILE.headline}. Experience, skills, and education.`,
   path: "/about",
 });
 

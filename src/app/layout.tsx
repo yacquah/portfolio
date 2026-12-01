@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, JetBrains_Mono } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import { Background } from "@/components/background/Background";
 import { Footer } from "@/components/layout/Footer";
 import { MotionProvider } from "@/components/layout/MotionProvider";
@@ -67,6 +68,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <Footer />
           </TerminalProvider>
         </MotionProvider>
+        {/* Vercel Web Analytics: cookieless page views, script served from this
+            domain (/_vercel/insights). Wraps itself in <Suspense>, so reading
+            the URL here doesn't affect prerendering. Needs Analytics enabled
+            in the Vercel project; in dev it only logs to the console. */}
+        <Analytics />
       </body>
     </html>
   );
