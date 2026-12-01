@@ -11,7 +11,7 @@ export const OTHER_PROJECTS: readonly OtherProject[] = [
     name: "Bounded Wythoff",
     label: "Research · team",
     description:
-      "Research on Bounded Wythoff, an open three-pile game Fraenkel posed in 2004: Python solvers cross-checked by an independent implementation, plus a renormalization write-up.",
+      "Research on Bounded Wythoff, an unsolved three-pile game Fraenkel posed in 2004: Python solvers cross-checked by an independent implementation, plus a renormalization write-up.",
     stack: ["Python", "NumPy", "Numba", "Matplotlib"],
     links: [
       { label: "GitHub", href: "https://github.com/yacquah/combinatorial_games_26" },

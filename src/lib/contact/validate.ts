@@ -12,7 +12,7 @@ const schema = z.object({
     .string()
     .trim()
     .min(1, "Enter your name.")
-    .max(CONTACT_LIMITS.name, `Keep your name under ${CONTACT_LIMITS.name} characters.`),
+    .max(CONTACT_LIMITS.name, `Keep your name to ${CONTACT_LIMITS.name} characters or fewer.`),
   email: z
     .string()
     .trim()
@@ -26,7 +26,7 @@ const schema = z.object({
     .min(CONTACT_LIMITS.messageMin, `Write at least ${CONTACT_LIMITS.messageMin} characters.`)
     .max(
       CONTACT_LIMITS.message,
-      `Keep it under ${CONTACT_LIMITS.message.toLocaleString("en-US")} characters.`,
+      `Keep it to ${CONTACT_LIMITS.message.toLocaleString("en-US")} characters or fewer.`,
     ),
 });
 

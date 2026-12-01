@@ -72,7 +72,7 @@ describe("contact validation", () => {
 
   it("rejects messages over the length limit", () => {
     const result = validateContact({ ...VALID, message: "x".repeat(5001) });
-    expect(result.ok || result.errors.message).toBe("Keep it under 5,000 characters.");
+    expect(result.ok || result.errors.message).toBe("Keep it to 5,000 characters or fewer.");
   });
 
   it("reads missing or non-text fields as empty strings", () => {

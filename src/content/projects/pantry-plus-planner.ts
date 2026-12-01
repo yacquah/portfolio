@@ -17,7 +17,7 @@ export const pantryPlusPlanner: Project = {
   kind: "personal",
   // Design records and build log are dated August 2026.
   period: "Aug 2026",
-  role: "Solo project: data model, shared engine, iOS app and CLI. Built fully with AI-assisted development.",
+  role: "Solo project: data model, shared engine, iOS app, and CLI. Built with AI-assisted development.",
   stack: [
     "Swift",
     "SwiftUI",
@@ -43,7 +43,7 @@ export const pantryPlusPlanner: Project = {
     width: 1354,
     height: 956,
     caption:
-      "The app's three tabs, from the repo's screenshots (light mode). Note what it refuses to guess: 'quantity never recorded', 'could not be assessed'.",
+      "The app's three tabs, from the repo's screenshots (light mode). Note what it refuses to guess: \"quantity never recorded\" and \"could not be assessed.\"",
     windowTitle: "pantry+ — iOS app",
   },
   caseStudy: {
@@ -90,7 +90,7 @@ export const pantryPlusPlanner: Project = {
       {
         title: "Where the logic lives",
         paragraphs: [
-          "The expiry chain is a **SQL view**, because three consumers must agree exactly: the list, the notification job, and FEFO ordering when cooking. The matcher's verdict rules are **Swift pure functions**, because they have one consumer and encode policy that will keep changing. SQL fetches facts; Swift decides what they mean.",
+          "The expiry chain is a **SQL view**, because three consumers must agree exactly: the list, the notification job, and first-expired, first-out (FEFO) ordering when cooking. The matcher's verdict rules are **Swift pure functions**, because they have one consumer and encode policy that will keep changing. SQL fetches facts; Swift decides what they mean.",
           "A separate SQL query in the repo implements the same cook-tonight rules independently. Running both and comparing them is a genuine cross-check: they were written separately and agree.",
         ],
       },
@@ -140,7 +140,7 @@ export const pantryPlusPlanner: Project = {
                     label: "UNKNOWN",
                     detail: "perishable, no date, no basis to estimate",
                     aside: {
-                      text: "becomes a one-time 'needs a date' task, never an alert",
+                      text: "becomes a one-time \"needs a date\" task, never an alert",
                       tone: "info",
                     },
                   },
@@ -192,7 +192,7 @@ export const pantryPlusPlanner: Project = {
         id: "event-ledger",
         title: "A ledger instead of a quantity column",
         challenge:
-          "Decrementing a quantity column makes cooking with 340 g of tomato paste and binning 340 g of moldy paste **byte-identical writes**, so \"am I wasting less, and why?\" becomes unanswerable.",
+          "Decrementing a quantity column makes cooking with 340 g of tomato paste and throwing out 340 g of moldy paste **byte-identical writes**, so \"am I wasting less, and why?\" becomes unanswerable.",
         solution:
           "Every movement is an **appended, immutable event** with a signed amount, a reason (cook, eat, waste, recount), and how precisely it's known. Quantity is derived, and cooking draws from the lot expiring first (FEFO).",
         takeaway: "If an app exists to reduce waste, it has to record why food left.",
@@ -246,7 +246,7 @@ export const pantryPlusPlanner: Project = {
           {
             title: "How the tests are split",
             paragraphs: [
-              "48 engine tests in 10 suites check every rule in milliseconds, most as pure functions with no database. 14 app tests cover the store's write paths, and 5 UI tests cover tab wiring, the capture sheet and swipe gestures.",
+              "48 engine tests in 10 suites check every rule in milliseconds, most as pure functions with no database. 14 app tests cover the store's write paths, and 5 UI tests cover tab wiring, the capture sheet, and swipe gestures.",
               "The engine tests began as a hand-rolled runner, because the Swift test frameworks ship inside Xcode and it wasn't installed yet. Porting them to Swift Testing removed the one flaw that setup couldn't detect: **an assertion behind a branch that never ran counted as passing.**",
             ],
           },

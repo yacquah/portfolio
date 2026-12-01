@@ -29,7 +29,7 @@ export const SKILL_GROUPS: readonly SkillGroup[] = [
       "C++",
       "C",
       "MySQL",
-      "Pandas",
+      "pandas",
       "NumPy",
       "NetworkX",
       "Matplotlib",

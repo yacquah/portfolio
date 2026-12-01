@@ -137,7 +137,7 @@ const COMMANDS: readonly Command[] = [
   },
   {
     name: "open",
-    summary: "open a project, github, linkedin or paper",
+    summary: "open a project, github, linkedin, or paper",
     usage: "open <name>",
     argumentOptions: () => [...PROJECTS.map((project) => project.slug), ...Object.keys(EXTERNAL)],
     run: ([target]) => {

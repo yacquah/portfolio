@@ -11,7 +11,7 @@ export const EXPERIENCE: readonly Experience[] = [
     start: "2025-06",
     end: null,
     highlights: [
-      "Built and shipped a React print-management widget used by 1,000+ students, surfacing real-time account balance, usage, and environmental-impact data.",
+      "Built and shipped a React print-management widget used by 1,000+ students, surfacing current account balance, usage, and environmental-impact data.",
       "Engineered a fault-tolerant REST API layer with response validation and fallback states to prevent inaccurate account data from reaching users.",
       "Refactored monolithic UI logic into modular, prop-driven React components and implemented responsive light/dark theming with CSS custom properties.",
     ],
@@ -49,7 +49,7 @@ export const EXPERIENCE: readonly Experience[] = [
     start: "2025-01",
     end: null,
     highlights: [
-      "Supported students in introductory Computer Science and Calculus through office hours, targeted review sessions, debugging guidance, and step-by-step problem solving.",
+      "Supported students in introductory computer science and calculus through office hours, targeted review sessions, debugging guidance, and step-by-step problem solving.",
     ],
   },
   {
@@ -63,7 +63,7 @@ export const EXPERIENCE: readonly Experience[] = [
     highlights: [
       "Collaborated with a research team to design Python/NetworkX simulation pipelines for 15–200-node networks to study opinion dynamics across multiple graph topologies.",
       "Automated 500 simulations per configuration across network size, homophily, and interaction parameters, accelerating hypothesis testing for the research team.",
-      "Developed reproducible NumPy/Pandas/Matplotlib workflows for data processing, aggregation, and visualization.",
+      "Developed reproducible NumPy/pandas/Matplotlib workflows for data processing, aggregation, and visualization.",
     ],
     links: [
       { label: "Paper (arXiv)", href: "https://arxiv.org/abs/2606.15106" },

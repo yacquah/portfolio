@@ -9,7 +9,7 @@ import type { BeyondEngineeringEntry } from "@/types/content";
 export const BEYOND_ENGINEERING = {
   title: "Beyond Engineering",
   description:
-    "Beyond my core software engineering projects, I enjoy exploring opportunities to improve everyday processes, lead collaborative initiatives, and apply technology in unconventional ways. These experiences reflect my interests beyond the classroom and traditional software development.",
+    "Outside my core software engineering projects, I enjoy exploring opportunities to improve everyday processes, lead collaborative initiatives, and apply technology in unconventional ways. These experiences reflect my interests beyond the classroom and traditional software development.",
   entries: [
     {
       id: "student-senate",

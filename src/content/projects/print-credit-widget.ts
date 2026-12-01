@@ -10,7 +10,7 @@ export const printCreditWidget: Project = {
   kind: "work",
   organization: "Pitzer College",
   period: "Internship · Jun 2025 – Present",
-  role: "Web Developer Intern, Data, Systems and Integrations (DSI)",
+  role: "Web Developer Intern on the Data, Systems and Integrations (DSI) team",
   stack: [
     "React 18",
     "JavaScript",
@@ -37,7 +37,7 @@ export const printCreditWidget: Project = {
   },
   caseStudy: {
     problem: [
-      "Pitzer's campus systems had grown up independently, so students, faculty, and staff moved between separate platforms for everyday services. Interning with the Data, Systems, and Integrations (DSI) team, I was tasked with bridging those gaps, and based on our team's feedback the college decided to build a **centralized student portal on Pathify**.",
+      "Pitzer's campus systems had grown up independently, so students, faculty, and staff moved between separate platforms for everyday services. Interning with the Data, Systems and Integrations (DSI) team, I was tasked with bridging those gaps. Based on our team's feedback, the college decided to build a **centralized student portal on Pathify**.",
       "I started by configuring prebuilt widgets, like a dining widget showing hall menus by meal period. Exploring the platform, I noticed a gap I knew firsthand as a student who prints on campus: **nothing covered printing**. There was no single place to check a balance, see printing activity, or find printing information.",
       "I brought the gap to the DSI team and proposed a dedicated print-management widget. With their approval and my supervisors' guidance, **I took ownership of designing and building it from scratch in React**. The goal: a trustworthy, accessible printing dashboard inside the portal students already use, built within Pathify's constraints and ready to grow with the backend.",
     ],
@@ -126,12 +126,12 @@ export const printCreditWidget: Project = {
 const h = window.React.createElement;
 
 function StatCard({ label, value }) {
-return h("div", { className: "stat-card" },
-  h("span", { className: "stat-label" }, label),
-  value == null
-    ? h(window.SkeletonBar)       // no data yet: placeholder
-    : h("strong", { className: "stat-value" }, value)
-);
+  return h("div", { className: "stat-card" },
+    h("span", { className: "stat-label" }, label),
+    value == null
+      ? h(window.SkeletonBar)       // no data yet: placeholder
+      : h("strong", { className: "stat-value" }, value)
+  );
 }
 
 window.StatCard = StatCard;         // registered globally for the entry point`,
@@ -179,7 +179,7 @@ window.StatCard = StatCard;         // registered globally for the entry point`,
         challenge:
           "An HTTP 200 didn't guarantee success: a response could still report an application-level failure, a processing fault, or parsing warnings. Early prototypes also showed mock balances that could pass for real ones.",
         solution:
-          "I added **layered response validation**: critical failures show a clear error state, and parsing warnings are logged for troubleshooting. I removed all mock account data, and each component checks it actually has a value before rendering it.",
+          "I added **layered response validation**: critical failures show a clear error state, and parsing warnings are logged for troubleshooting. I removed all mock account data, and each component checks that it actually has a value before rendering it.",
         takeaway: "No information is better than misleading information.",
         skills: ["REST APIs", "Defensive programming", "Error handling"],
         deepDive: [

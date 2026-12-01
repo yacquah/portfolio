@@ -25,7 +25,7 @@ export const spampede: Project = {
   stack: ["Java", "Java Swing / Java2D", "JUnit 5"],
   metrics: [
     { value: "72 → 5", label: "game-overs in a 60-second stress test" },
-    { value: "2,543 → 0", label: "half-drawn frames (of ~291K sampled)" },
+    { value: "2,543 → 0", label: "half-drawn frames (about 300K paints sampled per run)" },
     { value: "65", label: "JUnit 5 tests" },
     { value: "~16/s", label: "BFS re-plans" },
   ],
