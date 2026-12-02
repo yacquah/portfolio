@@ -2,10 +2,11 @@ import type { Project } from "@/types/content";
 
 /*
  * Sources: the resume, and the public repo github.com/yacquah/pantry_recipe_planner
- * (README, core/README, docs/decisions 001–009, docs/internal.md). Test counts
- * were verified by counting @Test/@Suite/func test in the repo's test files:
- * 48 engine tests in 10 suites, 14 app tests, 5 UI tests. (The resume's
- * "39 tests across 9 suites" matches an older core/README and is out of date.)
+ * (README, docs/decisions 001–012, docs/internal.md), read at commit b311369
+ * (2026-12-02). Test counts were verified by counting @Test/@Suite/func test in
+ * the repo's test files: 158 engine tests in 26 suites, 129 app tests, 13 UI
+ * tests plus a launch test. (docs/internal.md says 128 app tests: 13cf9f9 added
+ * one later. core/README's and the resume's "39 tests in 9 suites" are older.)
  */
 export const pantryPlusPlanner: Project = {
   slug: "pantry-plus-planner",
@@ -15,8 +16,8 @@ export const pantryPlusPlanner: Project = {
   subtitle:
     "An offline-first iOS app designed around data that's messy, missing, or never measured.",
   kind: "personal",
-  // Design records and build log are dated August 2026.
-  period: "Aug 2026",
+  // Build log: design and engine Aug, barcode capture Oct 31, corrections and redesign Dec 1–2.
+  period: "Aug–Dec 2026",
   role: "Solo project: data model, shared engine, iOS app, and CLI. Built with AI-assisted development.",
   stack: [
     "Swift",
@@ -25,25 +26,27 @@ export const pantryPlusPlanner: Project = {
     "Swift Package Manager",
     "Swift Testing",
     "XCTest",
+    "VisionKit",
   ],
   metrics: [
-    { value: "48", label: "engine tests across 10 suites" },
-    { value: "9", label: "written design decision records" },
-    { value: "4", label: "versioned schema migrations" },
-    { value: "0", label: "servers: fully offline-first" },
+    { value: "158", label: "engine tests across 26 suites" },
+    { value: "12", label: "written design decision records" },
+    { value: "6", label: "versioned schema migrations" },
+    { value: "0", label: "servers: offline-first" },
   ],
   links: [
     { label: "GitHub", href: "https://github.com/yacquah/pantry_recipe_planner" },
   ],
-  // Real screenshots from the repo's docs/screenshots (light mode is the only
-  // version that exists), composed side by side on black for the dark theme.
+  // Real screenshots from the repo's docs/screenshots (the app follows the
+  // phone's light or dark setting, but the repo only has light-mode shots),
+  // composed side by side on black for the dark theme.
   media: {
-    src: "/projects/pantry-plus-planner/app-screens.png",
-    alt: "Three screens of the Pantry+ iOS app. Pantry: nothing expiring in the next 3 days, a chicken reminder, and two items flagged 'no unit recorded' and 'quantity never recorded'. Cook tonight: 3 of 4 recipes, 1 ingredient could not be assessed. Add: enter by hand, with 'Scan a barcode: not built yet'.",
+    src: "/projects/pantry-plus-planner/app-screens-redesign.png",
+    alt: "Three screens of the redesigned Pantry+ iOS app. Pantry: cards for what to use soon (1 past its date), what is running low (nothing), and what to cook tonight (3 of 4 ready), above a grid of items filtered by fridge, freezer, or cupboard, with '2 need a look' and basmati rice marked 'unknown'. Recipes: 3 of 4 ready, and one marked 'Can't tell: need 250 g, have unknown'. Add: scan a barcode or enter by hand, and recently added items with where each is kept.",
     width: 1354,
     height: 956,
     caption:
-      "The app's three tabs, from the repo's screenshots (light mode). Note what it refuses to guess: \"quantity never recorded\" and \"could not be assessed.\"",
+      "The redesigned tabs, from the repo's screenshots (light mode). Note what it refuses to guess: \"unknown\" and \"Can't tell.\"",
     windowTitle: "pantry+ — iOS app",
   },
   caseStudy: {
@@ -53,7 +56,7 @@ export const pantryPlusPlanner: Project = {
       "So the real project was reconciliation: turn three incompatible descriptions of food into numbers the app can reason about, and **never present a guess as a fact**. A written spec, the schema, and the first decision records, with their rejected options, came before any application code.",
     ],
     architecture: [
-      "Pantry+ is a SwiftUI app over one SQLite database on the phone. Untrusted input lands raw in a never-edited `raw_capture` table, is normalized at a single boundary, and only then reaches the canonical tables. Every rule lives in **PantryCore**, a headless Swift package that the app and a command-line tool both import, so they **can't give different answers**.",
+      "Pantry+ is a SwiftUI app over one SQLite database on the phone. Untrusted input, typed or scanned, lands raw in a never-edited `raw_capture` table, then passes one normalization boundary into the canonical tables. The only network call, a barcode lookup, **proposes; the person decides**. Every rule lives in **PantryCore**, a headless Swift package that the app and a CLI both import, so they **can't give different answers**.",
     ],
     architectureDiagram: {
       caption:
@@ -61,7 +64,7 @@ export const pantryPlusPlanner: Project = {
       nodes: [
         {
           label: "Capture",
-          detail: "typed in the app or CLI (barcode scanning not built yet)",
+          detail: "app: scanned or typed · CLI: typed",
         },
         { label: "raw_capture", detail: "append-only payloads, never edited" },
         { label: "Normalization", detail: "the single boundary into the canonical store" },
@@ -95,6 +98,14 @@ export const pantryPlusPlanner: Project = {
         ],
       },
       {
+        title: "Barcode lookup: it proposes, the person decides",
+        paragraphs: [
+          "A barcode has several correct spellings: a cereal box prints 12 digits, iOS reads the same bars as 13, and other packaging carries 8 or 14. Each scan has its check digit verified and is normalized to **one key, normally the GTIN-13**, so a second scan of the same box isn't a stranger. The scan itself is kept exactly as read.",
+          "Open Food Facts then proposes a name, brand, and size, and a review form shows exactly what will be stored. The size is read off the label, so \"18 oz (510 g)\" is 510 g, not the database's 510.29141625 g. A size that can't be read without guessing is refused, because **a wrong number that looks finished is worse than none**.",
+          "A lookup ends one of three ways, because two would lie: found, not found (asking again won't help), or unreachable (offline, timed out, or a Wi-Fi login page posing as success). An unreachable scan still saves and waits as `pending`. Retrying those lookups is the one piece of v1 still to build.",
+        ],
+      },
+      {
         title: "No server in v1, on purpose",
         paragraphs: [
           "Version 1 is one SQLite database on the device, with iCloud backup for data safety. The sync-ready pieces are in place anyway: client-minted, time-ordered UUIDv7 IDs, two retained timestamps, and an event ledger that doubles as the sync outbox. A phase-2 backend becomes a feature, not a rewrite, and it gets built against a real schema and real data instead of an imaginary client.",
@@ -108,7 +119,7 @@ export const pantryPlusPlanner: Project = {
         challenge:
           "None of my 11 items had an expiry date. The usual fix writes a default date, but an invented date looks identical to a real one, and **an app that makes people throw out good food causes the waste it exists to prevent**.",
         solution:
-          "Missing data stays NULL. Estimates are derived when read and shown with their source, and **every aggregate reports what it excluded**: \"1 ingredient could not be assessed,\" never a confident wrong answer.",
+          "Missing data stays NULL. Estimates are derived when read and shown with their source, and **unknowns stay in view**: a \"2 need a look\" count, a \"Can't tell\" verdict, never a confident wrong answer.",
         takeaway: "A plausible wrong number is worse than an honest \"I don't know.\"",
         skills: ["Data modeling", "SQLite", "Defensive design"],
         deepDive: [
@@ -159,6 +170,7 @@ export const pantryPlusPlanner: Project = {
             title: "Refusals in the UI",
             paragraphs: [
               "A quantity bar renders **nothing**, not an empty bar, when the amount is unknown, because an empty bar states a measurement nobody took. An ingredient reads \"have unknown,\" never \"have 0.\" Missing fields are stored as NULL, never as a literal string and never as 0.",
+              "The December redesign cut each summary card to a headline and its items, so the line saying what a card left out is gone. The unknowns moved, not disappeared: a count under the pantry's cards covers every item the app couldn't place, and every recipe tile carries its own verdict. A \"Can't tell\" recipe can't be recorded as cooked.",
             ],
           },
         ],
@@ -224,6 +236,13 @@ export const pantryPlusPlanner: Project = {
               "Opening one can from a pack of ten splits the lot, because an opened can of tomato paste has about a week and the sealed ones about two years. The split is a pair of transfer events that sum to zero, so quantity is always the sum of a lot's events.",
             ],
           },
+          {
+            title: "Correcting a fact is not recording an event",
+            paragraphs: [
+              "Almost everything saved can be put right from the item's page, under one rule: a fact recorded wrongly (a name, a label date, how it keeps) is **corrected in place**, and something that happened to food is **appended**. A test asserts that no correction edits or deletes a ledger row.",
+              "A missing unit can be filled in but never changed. Ledger amounts carry no unit of their own, so switching grams to milliliters would convert nothing: 500 g of rice would silently become 500 ml.",
+            ],
+          },
         ],
       },
       {
@@ -244,9 +263,17 @@ export const pantryPlusPlanner: Project = {
             ],
           },
           {
+            title: "A migration that fills in data: where food is kept",
+            paragraphs: [
+              "Migration 006 gave every lot a place (fridge, freezer, or cupboard) and sorted the food already there. Its rule is **a snapshot in SQL, not a call into Swift**, so later code changes can't alter what an already-run migration meant. For a new item, the form asks where it's going with a recommendation preselected, and says when that recommendation is only a fallback.",
+              "The freezer and the frozen state are one fact, because freezing changes the shelf life. They're always written together, so food in the freezer can't carry a fridge date.",
+            ],
+          },
+          {
             title: "How the tests are split",
             paragraphs: [
-              "48 engine tests in 10 suites check every rule in milliseconds, most as pure functions with no database. 14 app tests cover the store's write paths, and 5 UI tests cover tab wiring, the capture sheet, and swipe gestures.",
+              // About half: 79 of the 158 open a throwaway database.
+              "158 engine tests in 26 suites check the rules in milliseconds, about half with no database at all. 129 app tests cover the store's write paths, the double-scan guard, and the wording on each screen. 13 UI tests cover tab wiring, the long-press menu, filtering by place, and correcting an item. None touch the network: the lookup tests replay recorded Open Food Facts responses.",
               "The engine tests began as a hand-rolled runner, because the Swift test frameworks ship inside Xcode and it wasn't installed yet. Porting them to Swift Testing removed the one flaw that setup couldn't detect: **an assertion behind a branch that never ran counted as passing.**",
             ],
           },
@@ -254,11 +281,11 @@ export const pantryPlusPlanner: Project = {
       },
     ],
     result: [
-      "**A closed loop, fully offline**: add food, get reminded, see what's cookable, and record cooking, eating, or wasting it.",
-      "**Every rule pinned by tests**: 48 engine tests in 10 suites, plus 14 app and 5 UI tests.",
-      // Records 001–008 are dated before the engine; 009 followed it. Don't claim all 9 came first.
-      "**Design first**: a written spec and 9 decision records, each with the options I rejected.",
-      "**Honest about what's left**: barcode scanning isn't built; the schema is ready for it.",
+      "**A closed loop, offline-first**: scan or type food in, get reminded, see what's cookable, and record cooking, eating, or wasting it.",
+      "**Every rule pinned by tests**: 158 engine tests in 26 suites, plus 129 app and 13 UI tests.",
+      // Records 001–008 are dated before the engine; 009–012 followed it. Don't claim all 12 came first.
+      "**Decisions written down**: a spec and 12 decision records, each with the options I rejected.",
+      "**Honest about what's left**: scans saved offline don't retry their lookup yet.",
     ],
     // Reflection drafted from the repo's docs; wording approved by the user.
     reflection:
